@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Zadanie 20 – Obliczenia trójkąta</title>
+</head>
+
+<body>
+<textarea cols="90" rows="24">
+
+<h3>Wprowadź współrzędne:</h3>
+
+Punkt A:  
+xA <input id="xa">  
+yA <input id="ya"><br><br>
+
+Punkt B:  
+xB <input id="xb">  
+yB <input id="yb"><br><br>
+
+Punkt C:  
+xC <input id="xc">  
+yC <input id="yc"><br><br>
+
+<button onclick="AB_kal()">Oblicz AB</button>
+<button onclick="BC_kal()">Oblicz BC</button>
+<button onclick="AC_kal()">Oblicz AC</button>
+
+<h3>Wyniki:</h3>
+
+AB: <input id="wynAB"><br><br>
+BC: <input id="wynBC"><br><br>
+AC: <input id="wynAC"><br><br>
+
+<script>
+// funkcja pomocnicza
+function odl(x1,y1,x2,y2){
+    return Math.sqrt(Math.pow(x2-x1,2) + Math.pow(y2-y1,2));
+}
+
+function AB_kal(){
+    wynAB.value = odl(xa.value, ya.value, xb.value, yb.value);
+}
+
+function BC_kal(){
+    wynBC.value = odl(xb.value, yb.value, xc.value, yc.value);
+}
+
+function AC_kal(){
+    wynAC.value = odl(xa.value, ya.value, xc.value, yc.value);
+}
+</script>
+</textarea>
+</body>
+</html>

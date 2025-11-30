@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<textarea cols="90" rows="24">
+    <meta charset="UTF-8">
+    <title>Zadanie 23 - Drabina (Uproszczona)</title>
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .box {
+            border: 1px solid #ccc;
+            padding: 15px;
+            width: 350px;
+        }
+
+        input[type="text"] {
+            width: 80px;
+            text-align: right;
+            margin-right: 15px;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 5px 15px;
+        }
+
+        .wynik {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Obliczanie odległości drabiny i kąta</h2>
+    <div class="box">
+        <label for="d">Podaj D =</label>
+        <input type="text" id="d" value="">
+        <label for="x">Podaj X =</label>
+        <input type="text" id="x" value="">
+        <br>
+        <button id="obliczPrzycisk">Oblicz</button>
+        <hr>
+        <div class="wynik">
+            <label for="drabina">Drabina =</label>
+            <input type="text" id="drabina" readonly>
+            <label for="alfa">Alfa =</label>
+            <input type="text" id="alfa" readonly>
+        </div>
+    </div>
+    <script>
+        
+        document.getElementById('obliczPrzycisk').addEventListener('click', function() {
+            
+            
+            const D = parseFloat(document.getElementById('d').value);
+            const X = parseFloat(document.getElementById('x').value);
+
+            
+            if (isNaN(D) || isNaN(X) || D <= 0 || X <= 0) {
+                alert("Wprowadź poprawne, dodatnie wartości liczbowe dla D i X.");
+                return;
+            }
+
+            
+            
+            
+            const dlugoscDrabiny = Math.sqrt(D * D + X * X);
+
+            
+            
+            const katWRadianach = Math.atan(D / X);
+            
+            const katWStopniach = katWRadianach * (180 / Math.PI);
+
+            
+            
+            document.getElementById('drabina').value = dlugoscDrabiny.toFixed(2);
+            document.getElementById('alfa').value = katWStopniach.toFixed(2);
+        });
+    </script>
+</textarea>
+</body>
+</html>

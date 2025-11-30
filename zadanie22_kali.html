@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Zadanie 22 – Kalinowski</title>
+
+<script>
+function Pole_kalinowski(a_kal, b_kal) {
+    return a_kal * b_kal;
+}
+
+function Obwod_kalinowski(a_kal, b_kal) {
+    return 2 * (a_kal + b_kal);
+}
+
+function licz() {
+    let a = parseFloat(document.getElementById("a_dana_kal").value);
+    let b = parseFloat(document.getElementById("b_dana_kal").value);
+
+    let pole = Pole_kalinowski(a, b);
+    let obw = Obwod_kalinowski(a, b);
+
+    document.getElementById("wyprowadz_pole_kal").value = pole;
+    document.getElementById("wyprowadz_obwod_kal").value = obw;
+}
+</script>
+
+</head>
+<body>
+
+<h2>Zadanie 22 – Kalinowski</h2>
+
+Podaj a: <input type="number" id="a_dana_kal"><br><br>
+Podaj b: <input type="number" id="b_dana_kal"><br><br>
+
+<button onclick="licz()">OBLICZ</button>
+
+<h3>Wyniki:</h3>
+
+Pole: <input id="wyprowadz_pole_kal" name="pole" readonly><br><br>
+Obwód: <input id="wyprowadz_obwod_kal" name="obw" readonly><br><br>
+
+</body>
+</html>
